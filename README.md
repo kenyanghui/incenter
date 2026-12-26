@@ -4,7 +4,7 @@
 
 - 署名：**杨辉老师**
 - 形态：纯静态 HTML + CSS + 原生 JS，零 CDN、零外链、零构建步骤
-- 托管：GitHub Pages（仓库 `incenter`，站点子路径 `/incenter/` 下相对路径可用；也可直接双击 `index.html` 本地打开）
+- 托管：GitHub Pages（仓库 `incenter`，独立子域名 `https://in.aibay.asia/` 根路径部署；也可直接双击 `index.html` 本地打开）
 
 ## 目录结构
 
@@ -33,7 +33,7 @@ python3 -m http.server 8000
 
 1. 新建公开仓库 `incenter`，把本目录全部文件（含 `.nojekyll`）上传到仓库根目录。
 2. 在仓库 Settings → Pages → Build and deployment 中选择 `Deploy from a branch`，分支选 `main`、目录选 `/ (root)`，保存。
-3. 访问 `https://<你的用户名>.github.io/incenter/`。
+3. 访问 `https://in.aibay.asia/`（仓库级自定义域名；未绑定域名时也可通过 `https://<你的用户名>.github.io/incenter/` 打开）。
 4. 所有资源引用均为相对路径（`styles.css`、`app.js`），无需配置 `base` 或改代码即可适配子路径。
 
 > 可选：部署后如需分享卡绝对地址，可在 `index.html` 的 `<head>` 中补充 `og:url` 与 `<link rel="canonical">`，填写实际仓库地址。
