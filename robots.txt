@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kenyanghui.github.io/incenter/sitemap.xml
+Sitemap: https://www.aibay.asia/incenter/sitemap.xml
