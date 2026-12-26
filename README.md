@@ -10,7 +10,7 @@
 | 层级 | 文件 | 地址 | 内容 |
 |---|---|---|---|
 | 总页面 | `index.html` | `https://in.aibay.asia/` | 全站索引、目录关键词筛选、站点地图、全站合规口径 |
-| 二级页面 | `nongfeng-feasibility.html` | `https://in.aibay.asia/nongfeng-feasibility.html` | 新疆农丰香谷 × AI 联合创新中心项目可行性研究（资产手续、三抓手、财务测算与敏感性、合伙结构、路线图、风险矩阵、尽调清单） |
+| 二级页面 | `nongfeng-feasibility.html` | `https://in.aibay.asia/nongfeng-feasibility.html` | **致夏卫国先生的一对一可行性与合作决策稿**：您的资产与手续、您点名的三件事、算力、两本账、10 台/30 天试点、合伙方式、26/27 待定与风险边界 |
 | 二级页面 | `casebook.html` | `https://in.aibay.asia/casebook.html` | 原「合伙人沟通案例库」完整迁入，6 视图交互、全局搜索、话术一键复制与合规红线保持不变；已加「返回总索引」入口 |
 
 ```
