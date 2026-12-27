@@ -204,6 +204,72 @@
     });
   });
 
+  // Sticky chapter rail: highlight the section currently in view
+  var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.feas-toc a[href^="#"]'));
+  if (tocLinks.length && 'IntersectionObserver' in window) {
+    function setActive(id) {
+      tocLinks.forEach(function (a) {
+        var active = a.getAttribute('href') === '#' + id;
+        a.classList.toggle('active', active);
+        if (active) a.setAttribute('aria-current', 'location');
+        else a.removeAttribute('aria-current');
+      });
+    }
+    var io = new IntersectionObserver(function (entries) {
+      var visible = entries.filter(function (e) { return e.isIntersecting; })
+        .sort(function (a, b) { return a.boundingClientRect.top - b.boundingClientRect.top; });
+      if (visible.length) setActive(visible[0].target.id);
+    }, { rootMargin: '-70px 0px -60% 0px', threshold: 0 });
+    tocLinks.forEach(function (a) {
+      var sec = document.getElementById(a.getAttribute('href').slice(1));
+      if (sec) io.observe(sec);
+    });
+  }
+
+  // Back to top
+  var toTop = document.querySelector('.to-top');
+  if (toTop) {
+    toTop.classList.add('hidden');
+    toTop.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    window.addEventListener('scroll', function () {
+      toTop.classList.toggle('hidden', window.scrollY < 500);
+    }, { passive: true });
+  }
+
+  // Optional chapter folding (long decision documents)
+  var foldToggles = Array.prototype.slice.call(document.querySelectorAll('.fold-toggle'));
+  function setFold(btn, open) {
+    var body = document.getElementById(btn.getAttribute('aria-controls'));
+    if (!body) return;
+    btn.setAttribute('aria-expanded', String(open));
+    btn.textContent = open ? '收起本章' : '展开本章';
+    body.classList.toggle('hidden', !open);
+  }
+  foldToggles.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      setFold(btn, btn.getAttribute('aria-expanded') !== 'true');
+    });
+  });
+  var foldAll = document.getElementById('foldAll');
+  if (foldAll) {
+    foldAll.addEventListener('click', function () {
+      var openAll = foldAll.getAttribute('aria-expanded') !== 'true';
+      foldToggles.forEach(function (btn) { setFold(btn, openAll); });
+      foldAll.setAttribute('aria-expanded', String(openAll));
+      foldAll.textContent = openAll ? '收起全部章节' : '展开全部章节';
+    });
+  }
+  tocLinks.forEach(function (a) {
+    a.addEventListener('click', function () {
+      var sec = document.getElementById(a.getAttribute('href').slice(1));
+      if (!sec) return;
+      var btn = sec.querySelector('.fold-toggle');
+      if (btn) setFold(btn, true);
+    });
+  });
+
   // Initialize ARIA state
   if (tabs.length) showView('overview', false);
   if (personaTabs.length) showPersona('wang');
