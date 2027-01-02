@@ -1,6 +1,6 @@
 # AI联合创新中心 · 项目与案例总索引（in.aibay.asia）
 
-面向投资决策与销售团队的公开静态站点，署名：**杨辉老师**。纯静态 HTML + CSS + 原生 JS，零 CDN、零外链、零构建步骤。
+面向投资决策与销售团队的公开静态站点，署名：**杨辉老师**。纯静态 HTML + CSS + 原生 JS，零 CDN、零外链、零构建步骤。视觉系统：**Apple Design System 3.0**（玻璃顶栏、深色光晕 Hero、通透中性色与精确圆角）。
 
 - 托管：GitHub Pages（仓库 `kenyanghui/incenter`，独立子域名 `https://in.aibay.asia/` 根路径部署；也可直接双击 `index.html` 本地打开）
 - 规范地址：`https://in.aibay.asia/`
@@ -9,23 +9,25 @@
 
 | 层级 | 文件 | 地址 | 内容 |
 |---|---|---|---|
-| 总页面 | `index.html` | `https://in.aibay.asia/` | 全站索引、目录关键词筛选、站点地图、全站合规口径 |
+| 总页面 | `index.html` | `https://in.aibay.asia/` | Apple 风格首页、互动演示主推位、全站索引、目录关键词筛选、站点地图、全站合规口径 |
+| 二级页面 | `smart-call-demo.html` | `https://in.aibay.asia/smart-call-demo.html` | **WorkBuddy 智能外呼 · 互动演示**：6 步可交互工作台、5 个行业模板、模拟外呼与实时意向识别、挂机记录回流、框架边界、现场讲稿 / 作战手册 / 留资速记与 CSV 导出；苹果系统字体、响应式手机端自适应、零外部依赖 |
 | 二级页面 | `nongfeng-feasibility.html` | `https://in.aibay.asia/nongfeng-feasibility.html` | **致夏卫国先生的一对一可行性与合作决策稿**：您的资产与手续、您点名的三件事、算力、两本账、10 台/30 天试点、合伙方式、26/27 待定与风险边界 |
 | 二级页面 | `casebook.html` | `https://in.aibay.asia/casebook.html` | 原「合伙人沟通案例库」完整迁入，6 视图交互、全局搜索、话术一键复制与合规红线保持不变；已加「返回总索引」入口 |
 | 二级页面 | `ma-feasibility.html` | `https://in.aibay.asia/ma-feasibility.html` | **致马总的一对一可行性与客户成功方案**：环保设备服务业务链与商会资源网、三件事、算力降本、两本账、两档货架、10 家会员/30 天试点、Kickoff→Week 8、健康分与 QBR |
 | 二级页面 | `huazhou-feasibility.html` | `https://in.aibay.asia/huazhou-feasibility.html` | **库尔勒华州置业（神州集团）× AI 联合创新中心合作可行性决策稿**：运营级合伙人、主推 ¥237,600、不建议 ¥100 万、10 户/30 天试点与主体隔离；集团画像与债权风险底数、政策顺风、三抓手、两本账、实施路线、健康分与合规红线 |
 
 ```
-site-incenter/
-├── index.html                 # 总页面（可索引）
+incenter/
+├── index.html                 # 总页面（Apple 风格首页，可索引）
+├── smart-call-demo.html       # 二级：WorkBuddy 智能外呼互动演示（~200KB 单文件零依赖）
 ├── nongfeng-feasibility.html  # 二级：农丰香谷项目可行性研究
 ├── casebook.html              # 二级：原合伙人沟通案例库
 ├── ma-feasibility.html        # 二级：致马总可行性与客户成功方案
 ├── huazhou-feasibility.html   # 二级：库尔勒华州置业合作可行性决策稿
-├── styles.css                 # 设计变量 + 全站样式（含总页与可研页）
+├── styles.css                 # Apple 3.0 设计变量 + 全站样式（含首页组件）
 ├── app.js                     # 案例库 6 视图交互（原样保留）
 ├── 404.html                   # 自定义 404，含全页导航
-├── robots.txt / sitemap.xml   # 收录与索引（sitemap 列出全部 5 个页面）
+├── robots.txt / sitemap.xml   # 收录与索引（sitemap 列出全部 6 个页面）
 ├── .nojekyll                  # 避免 GitHub Pages 用 Jekyll 处理
 └── README.md                  # 本说明
 ```
@@ -37,9 +39,9 @@ site-incenter/
 ## 更新与养护
 
 - 改文案：直接编辑对应 HTML；保持全站口径与合规表述一致，不改动金额、日期、人物更正说明。
-- 改样式：优先修改 `styles.css` 顶部 `:root` 设计变量，避免新增硬编码色值。
-- 改交互：编辑 `app.js`，改完运行 `node --check app.js`。
-- 新增二级页面：按 `ma-feasibility.html` / `huazhou-feasibility.html` 结构编写，复用 `styles.css` 的 `:root` 设计变量与既有组件类，在总页 `index.html` 增补索引卡片与站点地图行，并同步更新 `sitemap.xml`、`404.html` 与本文件。
+- 改样式：优先修改 `styles.css` 中 Apple 3.0 区块的 `:root` 设计变量，避免新增硬编码色值。
+- 改交互：编辑 `app.js`，改完运行 `node --check app.js`；互动演示页脚本内联在 `smart-call-demo.html` 中。
+- 新增二级页面：按 `ma-feasibility.html` / `huazhou-feasibility.html` 结构编写，复用 `styles.css` 的设计变量与既有组件类，在总页 `index.html` 增补索引卡片与站点地图行，并同步更新 `sitemap.xml`、`404.html` 与本文件。
 - 更新后本地验证全页互链（含新页与 404 导航）、案例库 6 视图、搜索与复制，再提交仓库即可自动生效。
 
 ## 口径与合规提醒（更新时务必遵守）
@@ -49,5 +51,6 @@ site-incenter/
 - 「拟挂牌纳斯达克」是规划目标，不得说成已上市或确定挂牌；「中科院授牌」须报批并取得正式授权文件，未获批前只说「可申报/可对接」；237,600 档不得搭售 100 万档权益；不承诺保本与固定收益。
 - 农丰香谷口述投资额与备案口径并存，标注「待核验」；可研页所有收入与回本月份为量级估算、非收益承诺；不承诺增产、不承诺中标；明确禁止围标串标。
 - 华州置业方案新增主体隔离与债权待核验口径：长城资产债权（2025-09-25 基准日 5,485.45 万元、本金 0）、15,650.03㎡ 抵押、100% 股权质押、强制执行与欠税公告均来自公开渠道，须核原件、不构成对履约能力的定性判断；新设独立运营公司承接签约、收款、开票与申报，华州置业不以被质押股权或抵押物业出资、担保，不向华州置业主体大额垫资；商户总数、在租面积、空置率、营收与预算等内部数字一律标注「待核实」，不报内部收入与回本预测；两档不混报不搭售，不承诺保本与固定收益。
+- 智能外呼互动演示为交互原型，不发起真实外呼；底层自研外呼框架目前测试中，企微 / CRM 写入为展后交付；现场真拨须先口头告知录音用途并征得同意，号码用完即删。
 
 本站点不收集用户数据，无后端接口、无表单提交、无环境变量与密钥配置。
